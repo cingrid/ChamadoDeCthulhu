@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="description" content="Campanha de investigação e horror cósmico com narrador de IA, para jogar sozinho ou com outra pessoa.">
+<title>Vigília do Breu</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=IM+Fell+DW+Pica:ital@0;1&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c171b;--pan:#13242a;--pan2:#1b3138;--lin:#31494f;--ink:#e6e2d3;--fraco:#a9b5ac;--papel:#d9d1ba;--papel2:#c8bea3;--tinta:#201a16;--tfraca:#5b4f42;--sang:#d2543f;--sangue:#8f2a20;--luz:#e8d9a8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"IM Fell DW Pica",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;background:var(--pan2);border:1px solid var(--lin);border-radius:3px;padding:8px 13px;min-height:44px;text-align:left}
+button:hover:not(:disabled){border-color:var(--luz)}button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:2px solid var(--luz);outline-offset:2px}
+.pri{background:var(--sangue);border-color:var(--sang);color:#fff;font-weight:700}
+input,textarea,select{background:#0a1316;border:1px solid var(--lin);border-radius:3px;padding:9px 11px;width:100%;min-height:44px}
+svg{display:block}[hidden]{display:none!important}
+.linha{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fr{color:var(--fraco)}.mini{font-size:14px}
+dialog{background:var(--pan);color:var(--ink);border:1px solid var(--lin);border-radius:4px;padding:22px;width:min(620px,calc(100vw - 24px));max-height:88vh;overflow:auto}
+.x{position:sticky;top:-8px;float:right;width:44px;padding:0;text-align:center;font-size:24px;line-height:1;z-index:2;margin:-8px -8px 0 8px}
+.falha{color:#ff9a86;min-height:1.2em}.codigo{font:700 clamp(19px,5vw,27px)/1.3 ui-monospace,Menlo,monospace;background:var(--papel);color:var(--tinta);padding:14px;text-align:center;overflow-wrap:anywhere;user-select:all}#acesso form{display:grid;gap:12px;margin-top:14px}#acesso small{display:block;font-size:14px;margin-top:3px}#acesso .abas button{flex:1;text-align:center}#acesso .abas [aria-pressed=true]{background:var(--papel);color:var(--tinta)}
+.on{display:inline-block;width:10px;height:10px;border-radius:50%;background:#7a857f;margin-right:6px}.on.sim{background:#e8d9a8}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+dialog::backdrop{background:#04090acc}dialog h2{font-size:30px;margin-bottom:10px}
+#aviso{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--papel);color:var(--tinta);padding:10px 16px;border-radius:3px;z-index:99;max-width:90vw}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+#casa{height:100%;overflow:auto}
+.capa{position:relative;min-height:min(560px,68vh);display:flex;align-items:flex-end;overflow:hidden}
+.capa>.arte{position:absolute;inset:0}.capa .arte svg{width:100%;height:100%}
+.capa::after{content:"";position:absolute;inset:30% 0 0;background:linear-gradient(#0c171b00,#0c171b)}
+.capa>div:last-child{position:relative;z-index:1;padding:24px max(5vw,16px);max-width:760px}
+.capa h1{font-size:clamp(46px,8vw,88px)}.capa p{font:18px/1.5 Spectral,Georgia,serif;margin:12px 0 18px;max-width:56ch}
+.conta{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:0 max(5vw,16px);padding:14px 16px;background:var(--papel);color:var(--tinta);border-radius:4px}.conta img{width:52px;height:52px;border-radius:50%}.conta div{flex:1 1 260px}.conta b{font:400 23px/1.15 "IM Fell DW Pica",Georgia,serif;display:block}.conta button{color:var(--ink)}
+.sec{padding:26px max(5vw,16px)}.sec h2{font-size:32px;margin-bottom:14px}
+.mesas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:14px}
+.mesa{background:var(--pan);border:1px solid var(--lin);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.mesa .arte{height:128px}.mesa .arte svg{width:100%;height:100%}.mesa>div:last-child{padding:14px;display:grid;gap:8px}
+.mesa h3{font-size:23px}
+.roda{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.pj{display:grid;grid-template-columns:76px 1fr;gap:12px;background:var(--papel);color:var(--tinta);border:2px solid var(--papel);border-radius:3px;padding:10px;text-align:left;align-items:start}
+.pj svg{width:76px;height:76px}.pj b{font:400 21px/1.1 "IM Fell DW Pica",Georgia,serif;display:block}.pj small{font-size:14px;color:var(--tfraca);display:block;line-height:1.35}
+.pj[aria-pressed=true]{border-color:var(--sang);box-shadow:0 0 0 2px var(--sang)}
+.lug{padding:0;overflow:hidden;background:var(--pan)}.lug .arte{height:150px}.lug .arte svg{width:100%;height:100%}.lug span{display:block;padding:12px 14px}.lug b{font:400 21px/1.15 "IM Fell DW Pica",Georgia,serif;display:block;margin-bottom:5px}
+.lug[aria-pressed=true]{outline:3px solid var(--sang)}
+.atr{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}.atr label{font-size:14px}
+.pts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:4px 18px}.pts label{display:grid;grid-template-columns:1fr 78px;align-items:center;gap:8px}.pts .oc{color:var(--luz)}
+</style>
+<main id="casa"><div class="capa"><div class="arte" id="capaArte"></div><div><h1>Vigília do Breu</h1><p>Uma campanha de investigação e horror cósmico sem fim marcado. O narrador é uma IA; os dados, a ficha e as consequências são do jogo.</p><div class="linha" id="capaBt"><button class="pri" data-a="novaMesa">Começar uma campanha</button><button data-a="criarPJ">Criar investigador</button><button data-a="regras">Como se joga</button><button data-a="convite">Entrar com um convite</button></div></div></div>
+<section class="conta" id="conta" aria-label="Sua conta"><div><b>Conectando à sua conta…</b></div></section>
+<div class="sec"><h2>Campanhas</h2><div class="mesas" id="mesas"><p class="fr">Procurando campanhas salvas…</p></div></div>
+<div class="sec" id="secPJ"><h2>Meus investigadores</h2><div class="roda" id="roster"></div></div></main>
+
+<style>
+#jogo{height:100%;display:grid;grid-template:auto minmax(0,1fr)/300px minmax(0,1fr) 310px;grid-template-areas:"t t t" "f c l"}
+#topo{grid-area:t;display:flex;gap:10px;align-items:center;padding:5px 14px;border-bottom:1px solid var(--lin);background:var(--pan)}
+#topo h1{font-size:23px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
+#topo button{padding:5px 12px}#abas{display:none;gap:5px}
+#ficha{grid-area:f;background:var(--papel);color:var(--tinta);overflow:auto;padding:14px}
+#ficha button{background:none;border:0;padding:0;min-height:0;color:inherit}
+.quem{display:flex;gap:6px;margin-bottom:12px}.quem button svg{width:46px;height:46px;border:2px solid var(--papel2)}.quem button[aria-pressed=true] svg{border-color:var(--sangue)}.quem .fora{opacity:.35}
+.nome{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:center}.nome svg{width:84px;height:84px}.nome h2{font-size:26px}
+.bar{display:grid;grid-template-columns:78px 1fr 58px;gap:8px;align-items:center;margin-top:7px;font-weight:500}.bar i{display:block;height:11px;background:var(--papel2);border:1px solid var(--tfraca)}.bar i u{display:block;height:100%;background:var(--tinta)}.bar.v i u{background:var(--sangue)}.bar span:last-child{text-align:right;font-weight:700}
+.est{background:var(--sangue);color:#fff;padding:6px 10px;margin-top:10px;font-weight:500}
+.at{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--tfraca);border:1px solid var(--tfraca);margin:14px 0}.at button{background:var(--papel)!important;text-align:center;padding:5px 2px!important;min-height:52px!important}.at b{display:block;font-size:21px;line-height:1}.at small{font-size:13px;color:var(--tfraca)}
+#ficha h3{font-size:21px;margin:14px 0 4px;border-bottom:1px solid var(--tfraca);padding-bottom:3px}
+.sk{display:grid;grid-template-columns:14px 1fr auto;gap:5px;width:100%;padding:5px 0!important;min-height:32px!important;border-bottom:1px solid var(--papel2)!important;border-radius:0}.sk:hover{background:var(--papel2)!important}.sk b{font-variant-numeric:tabular-nums}.sk small{color:var(--tfraca);font-size:13px}.sk i{width:11px;height:11px;border:1px solid var(--tinta);margin-top:6px}.sk i.m{background:var(--sangue)}
+#centro{grid-area:c;display:flex;flex-direction:column;border-inline:1px solid var(--lin)}
+#cena{position:relative;flex:0 0 clamp(130px,29%,320px);overflow:hidden;background:#04090a}#cena svg{width:100%;height:100%}
+#cena figcaption{position:absolute;left:0;right:0;bottom:0;padding:26px 18px 9px;background:linear-gradient(#04090a00,#04090ae0);display:flex;justify-content:space-between;align-items:end;gap:12px}#cena h2{font-size:30px}
+#log{flex:1 1 0;overflow:auto;padding:16px clamp(16px,4vw,46px);font:var(--letra,17px)/1.62 Spectral,Georgia,serif;min-height:90px}
+#log>*{max-width:66ch;margin:0 auto 13px}#log .n{white-space:pre-line}#log .a{font-style:italic;color:var(--luz);border-top:1px solid var(--lin);padding-top:12px}#log .r{font:500 15px/1.4 "Alegreya Sans",sans-serif;color:var(--fraco)}#log .c{font:400 31px/1.1 "IM Fell DW Pica",Georgia,serif;text-align:center;padding:14px 0 6px}#log .p{font:500 16px/1.4 "Alegreya Sans",sans-serif;color:var(--luz)}
+#mao{flex:0 1 auto;max-height:35%;overflow:auto;border-top:1px solid var(--lin);background:var(--pan);padding:11px 14px}
+#mao .g{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px;align-items:center}#mao .g>span{flex:0 0 100%;font-size:14px;color:var(--fraco);line-height:1}
+#mao button small{color:var(--luz);font-size:14px;margin-left:5px}
+.obj{background:#0a1316}.obj svg{display:inline-block;vertical-align:-3px;margin-right:6px}
+#fala{flex:none;display:flex;gap:8px;padding:9px 14px;background:var(--pan);border-top:1px solid var(--lin)}#fala textarea{resize:none;height:46px}
+.carta{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}.dado{width:104px;height:104px;display:grid;place-items:center;background:var(--papel);color:var(--tinta);clip-path:polygon(50% 0,96% 36%,82% 92%,50% 100%,18% 92%,4% 36%);font:400 40px/1 "IM Fell DW Pica",Georgia,serif}.dado.ruim{background:var(--sangue);color:#fff}.dado.gira{animation:gi .12s infinite alternate}@keyframes gi{to{transform:rotate(9deg) scale(1.05)}}
+.carta h3{font-size:24px;margin-bottom:4px}.carta p{margin:0 0 8px}
+#lado{grid-area:l;overflow:auto;padding:14px;background:var(--pan)}#lado h3{font-size:22px;margin:18px 0 7px}#lado h3:first-child{margin-top:0}
+#mapa{background:#0a1316;border:1px solid var(--lin);overflow:auto;max-height:360px}#mapa svg{margin:auto}#mapa g[role=button]{cursor:pointer}#mapa text{font:500 14px "Alegreya Sans",sans-serif;fill:var(--ink)}
+.it{display:flex;justify-content:space-between;gap:8px;width:100%;margin-bottom:5px}.pista{font-family:Spectral,Georgia,serif;font-size:15.500px;border-top:1px solid var(--lin);padding:7px 0;margin:0}
+@media(max-width:1080px){#jogo{grid-template-columns:minmax(0,1fr) 280px;grid-template-areas:"t t" "c l"}#abas{display:flex}#ficha,#lado{grid-area:l}#jogo[data-aba=ficha] #lado,#jogo:not([data-aba=ficha]) #ficha{display:none}#abas [data-x=cena]{display:none}}
+@media(max-width:680px){#jogo{grid-template:auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"t" "c"}#ficha,#lado{grid-area:c}#jogo #ficha,#jogo #lado,#jogo #centro{display:none}#jogo[data-aba=ficha] #ficha,#jogo[data-aba=lado] #lado{display:block}#jogo[data-aba=cena] #centro{display:flex}#abas [data-x=cena]{display:block}#topo{flex-wrap:wrap;gap:4px 8px;padding:5px 10px}#abas{order:3;flex:0 0 100%}#abas button{flex:1 1 auto;text-align:center;white-space:nowrap;padding:5px 8px}#cena{flex-basis:21%}#cena h2{font-size:23px}#mao{max-height:36%}.carta{gap:10px}.dado{width:78px;height:78px;font-size:30px}}
+#mao .seg{display:none}
+@media(max-width:1080px),(max-height:520px){#mao .seg{display:flex;gap:5px;margin-bottom:9px}#mao .seg button{flex:1 1 auto;text-align:center;padding:5px 6px;white-space:nowrap}#mao .seg [aria-pressed=true]{background:var(--papel);color:var(--tinta)}#mao .g[data-g]>span{display:none}#mao[data-s="0"] .g[data-g]:not([data-g="0"]),#mao[data-s="1"] .g[data-g]:not([data-g="1"]),#mao[data-s="2"] .g[data-g]:not([data-g="2"]){display:none}}
+@media(pointer:coarse){.sk{min-height:44px!important;align-items:center}.sk i{margin:0}}
+@media(min-width:681px) and (min-height:521px){#mao .g>span{flex:0 0 auto;min-width:104px}}
+@media(pointer:fine) and (min-width:681px){#mao .g button{min-height:36px;padding:5px 11px}}
+@media(min-width:1600px){#jogo{grid-template-columns:350px minmax(0,1fr) 380px}}
+@media(max-width:680px){#salvo,#mesaGente{font-size:13px;padding:5px 8px}.conta button{flex:1 1 100%;text-align:center}#aviso{bottom:auto;top:12px;width:calc(100vw - 32px)}dialog{padding:16px}}
+@media(max-height:520px){#jogo{grid-template:auto minmax(0,1fr)/minmax(0,1fr);grid-template-areas:"t" "c"}#ficha,#lado{grid-area:c}#jogo #ficha,#jogo #lado,#jogo #centro{display:none}#jogo[data-aba=ficha] #ficha,#jogo[data-aba=lado] #lado{display:block}#jogo[data-aba=cena] #centro{display:grid;grid-template:minmax(0,36%) minmax(0,1fr) auto/minmax(0,1fr) minmax(0,1fr);grid-template-areas:"i m" "n m" "f f"}#abas,#abas [data-x=cena]{display:flex}#abas button{align-items:center}#cena{grid-area:i}#cena h2{font-size:20px}#log{grid-area:n;min-height:0;padding:8px 16px}#mao{grid-area:m;max-height:none;border-left:1px solid var(--lin)}#fala{grid-area:f;padding:5px 14px}#topo{padding:3px 12px}.capa{min-height:78vh}.dado{width:70px;height:70px;font-size:27px}}
+#abas [aria-pressed=true]{background:var(--papel);color:var(--tinta)}
+</style>
+<div id="jogo" data-aba="cena" hidden>
+<header id="topo"><h1 id="titulo"></h1><div id="abas"><button data-a="aba" data-x="cena">Cena</button><button data-a="aba" data-x="ficha">Ficha</button><button data-a="aba" data-x="lado">Mapa e itens</button></div><button id="mesaGente" class="mini" data-a="convidar" hidden></button><button id="salvo" class="fr mini" data-a="conta" aria-label="Situação do salvamento e conta"></button><button data-a="menu">Menu</button></header>
+<aside id="ficha" aria-label="Ficha"></aside>
+<section id="centro"><figure id="cena" style="margin:0"><div id="arte" style="height:100%"></div><figcaption><h2 id="onde"></h2><span id="quando"></span></figcaption></figure><div id="log" tabindex="0" role="region" aria-label="Narração"></div><div id="sr" class="sr" aria-live="polite"></div><div id="mao" data-s="0"></div><form id="fala"><textarea id="texto" aria-label="O que você faz" enterkeyhint="send" placeholder="Escreva o que você faz ou diz…"></textarea><button class="pri" id="enviar">Agir</button></form></section>
+<aside id="lado" aria-label="Mapa, itens e pistas"></aside></div>
+<dialog id="dlg"></dialog><div id="aviso" role="status" hidden></div>
+<dialog id="acesso"></dialog>
+<script src="nuvem.js"></script><script src="acesso.js"></script><script src="regras.js"></script><script src="cenas.js"></script><script src="narrador.js"></script><script src="jogo.js"></script>
+</body></html>
