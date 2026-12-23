@@ -16,7 +16,7 @@ Jogo original de investigação e horror cósmico, com narrador de IA, cadastro 
 1. Suba esta pasta para um repositório novo no GitHub.
 2. Na Vercel, crie um projeto a partir desse repositório. Framework: **Other**.
 3. Em **Storage**, conecte um banco **Neon** novo ao projeto. Ele cria a variável `DATABASE_URL`.
-4. Em **Settings > Environment Variables**, crie `ANTHROPIC_API_KEY` e `CODIGO_CADASTRO`.
+4. Em **Settings > Environment Variables**, crie `GEMINI_API_KEY` e `CODIGO_CADASTRO`.
 5. Faça um novo deploy, para o projeto ler as variáveis.
 
 ## Variáveis
@@ -24,11 +24,11 @@ Jogo original de investigação e horror cósmico, com narrador de IA, cadastro 
 | Nome | Obrigatória | O que faz |
 | --- | --- | --- |
 | `DATABASE_URL` | sim | Endereço do banco. Criada pelo Neon. |
-| `ANTHROPIC_API_KEY` | sim | Chave da API do Claude. O narrador gasta créditos dela. |
+| `GEMINI_API_KEY` | sim | Chave gratuita do Google AI Studio. Crie num projeto sem cobrança ativada. |
 | `CODIGO_CADASTRO` | recomendada | Palavra pedida no cadastro. Sem ela, o cadastro fica aberto para qualquer pessoa. |
-| `MODELO` | não | Padrão: `claude-sonnet-5-6`. |
-| `LIMITE_POR_PESSOA` | não | Narrações por pessoa por dia. Padrão: 80. |
-| `LIMITE_TOTAL` | não | Narrações por dia no site inteiro. Padrão: 300. |
+| `MODELO` | não | Modelo do Gemini a tentar primeiro. Vazio usa a ordem de `api/narrar.js`. |
+| `LIMITE_POR_PESSOA` | não | Narrações por pessoa por dia. Padrão: 200. |
+| `LIMITE_TOTAL` | não | Narrações por dia no site inteiro. Padrão: 450. |
 
 Não coloque chaves no código nem no GitHub.
 
